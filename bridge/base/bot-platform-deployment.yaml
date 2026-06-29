@@ -1,0 +1,54 @@
+#! bot-platform-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: bot-platform
+    namespace: bot-hosting-platform
+    labels:
+        com.docker.compose.project: bot-hosting-platform
+        com.docker.compose.service: bot-platform
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: bot-hosting-platform
+            com.docker.compose.service: bot-platform
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: bot-hosting-platform
+                com.docker.compose.service: bot-platform
+                com.docker.compose.network.default: "true"
+        spec:
+            restartPolicy: unless-stopped
+            containers:
+                - name: bot-platform
+                  image: bot-hosting-platform-bot-platform
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: ADMIN_PASSWORD
+                      value: "admin123"
+                    - name: ADMIN_USERNAME
+                      value: "admin"
+                    - name: PORT
+                      value: "3000"
+                    - name: SESSION_SECRET
+                      value: "supersecretkey123456"
+                  ports:
+                    - name: bot-platfo-3000
+                      containerPort: 3000
+                  volumeMounts:
+                    - name: app-uploads
+                      mountPath: /app/uploads
+                    - name: app-bots
+                      mountPath: /app/bots
+            volumes:
+                - name: app-uploads
+                  hostPath:
+                    path: C:\Users\Naif\bot-hosting-platform\uploads
+                - name: app-bots
+                  hostPath:
+                    path: C:\Users\Naif\bot-hosting-platform\bots

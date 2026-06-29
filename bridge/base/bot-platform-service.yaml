@@ -1,0 +1,21 @@
+# check if there is at least one published port
+
+#! bot-platform-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: bot-platform-published
+    namespace: bot-hosting-platform
+    labels:
+        com.docker.compose.project: bot-hosting-platform
+        com.docker.compose.service: bot-platform
+spec:
+    selector:
+        com.docker.compose.project: bot-hosting-platform
+        com.docker.compose.service: bot-platform
+    ports:
+        - name: bot-platfo-3001
+          port: 3001
+          protocol: TCP
+          targetPort: bot-platfo-3000

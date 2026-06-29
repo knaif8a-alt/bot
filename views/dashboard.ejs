@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>لوحة التحكم</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>👑 لوحة التحكم - البوتات النشطة</h1>
+  <a href="/bot-manager">إدارة البوتات →</a>
+  <div style="margin-top:30px;">
+    <% if (bots.length === 0) { %>
+      <p>لا يوجد بوتات نشطة حالياً</p>
+    <% } else { %>
+      <% bots.forEach(bot => { %>
+        <div style="background:#1a1a1a;padding:15px;margin:10px;border:1px solid #0f0;border-radius:8px;">
+          <strong><%= bot.name %></strong> - <span style="color:lime">● نشط</span>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+</body>
+</html>

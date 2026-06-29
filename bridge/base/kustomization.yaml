@@ -1,0 +1,10 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - 0-bot-hosting-platform-namespace.yaml
+    - bot-platform-deployment.yaml
+    - bot-platform-expose.yaml
+    - bot-platform-service.yaml
+    - default-network-policy.yaml

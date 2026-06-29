@@ -1,0 +1,15 @@
+﻿version: '3.8'
+services:
+  bot-platform:
+    build: .
+    ports:
+      - "3001:3000"
+    environment:
+      - PORT=3000
+      - SESSION_SECRET=supersecretkey123456
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=admin123
+    volumes:
+      - ./uploads:/app/uploads
+      - ./bots:/app/bots
+    restart: unless-stopped

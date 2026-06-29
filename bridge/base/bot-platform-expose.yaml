@@ -1,0 +1,18 @@
+#! bot-platform-expose.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: bot-platform
+    namespace: bot-hosting-platform
+    labels:
+        com.docker.compose.project: bot-hosting-platform
+        com.docker.compose.service: bot-platform
+spec:
+    selector:
+        com.docker.compose.project: bot-hosting-platform
+        com.docker.compose.service: bot-platform
+    ports:
+        - name: bot-platfo-3000
+          port: 3000
+          targetPort: bot-platfo-3000
